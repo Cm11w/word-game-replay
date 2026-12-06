@@ -40,24 +40,24 @@ export function renderSentenceSegments(selections) {
   }).join('') + '<span class="seg-period">.</span>';
 }
 
-function lawStatusIcon(status) {
-  if (status === 'ok') return '<span class="law-icon law-ok" aria-label="satisfied">✓</span>';
-  if (status === 'bad') return '<span class="law-icon law-bad" aria-label="broken">✗</span>';
-  return '<span class="law-icon law-open" aria-label="undecided">○</span>';
+function lawStatusPill(status) {
+  if (status === 'ok') return '<span class="law-icon law-ok" aria-label="satisfied">✓ OK</span>';
+  if (status === 'bad') return '<span class="law-icon law-bad" aria-label="broken">✗ BROKEN</span>';
+  return '<span class="law-icon law-open" aria-label="not yet satisfied">○ NOT YET</span>';
 }
 
 export function renderContractPanel(run) {
   const contract = currentContract(run);
   const status = liveLawStatus(contract, run.selections);
-  const sparkIcon = status.sparkOk
-    ? '<span class="law-icon law-spark" aria-label="spark earned">★</span>'
-    : '<span class="law-icon law-open" aria-label="spark not yet">☆</span>';
+  const sparkPill = status.sparkOk
+    ? '<span class="law-icon law-spark" aria-label="spark earned">★ SPARK +50</span>'
+    : '<span class="law-icon law-open" aria-label="spark not yet">☆ SPARK NOT YET</span>';
   return '<section class="panel contract-panel" aria-label="Current contract">'
     + '<div class="contract-head"><span class="contract-title">CONTRACT ' + (run.index + 1) + ' OF ' + CONTRACTS_PER_RUN + '</span>'
     + '<span class="bonus-chip" data-bonus-chip>Bonus clock <span data-contract-timer>' + formatClock(run.timeLeftContract) + '</span> · up to +' + contractTimeBonus(run) + '</span></div>'
-    + '<div class="law-line"><span class="law-tag tag-sound">SOUND</span><span class="law-text">' + escapeHtml(describeSoundLaw(contract.sound)) + '</span>' + lawStatusIcon(status.sound) + '</div>'
-    + '<div class="law-line"><span class="law-tag tag-sense">SENSE</span><span class="law-text">' + escapeHtml(describeSenseLaw(contract.sense)) + '</span>' + lawStatusIcon(status.sense) + '</div>'
-    + '<div class="law-line"><span class="law-tag tag-spark">SPARK</span><span class="law-text">' + escapeHtml(describeSparkLaw(contract.spark)) + ' <span class="law-count">(' + status.sparkCount + '/5 ' + contract.spark.mood + ')</span></span>' + sparkIcon + '</div>'
+    + '<div class="law-line"><span class="law-tag tag-sound">SOUND</span><span class="law-text">' + escapeHtml(describeSoundLaw(contract.sound)) + '</span>' + lawStatusPill(status.sound) + '</div>'
+    + '<div class="law-line"><span class="law-tag tag-sense">SENSE</span><span class="law-text">' + escapeHtml(describeSenseLaw(contract.sense)) + '</span>' + lawStatusPill(status.sense) + '</div>'
+    + '<div class="law-line"><span class="law-tag tag-spark">SPARK</span><span class="law-text">' + escapeHtml(describeSparkLaw(contract.spark)) + ' <span class="law-count">(' + status.sparkCount + '/5 ' + contract.spark.mood + ')</span></span>' + sparkPill + '</div>'
     + '</section>';
 }
 
@@ -145,7 +145,17 @@ export function renderFeedback(run) {
       + checklistLine('spark', feedback.spark.ok, feedback.spark.msg)
       + extra + '</section>';
   }
-  let body = '<div class="feedback-prompt">Choose one tile per slot. The law lights update as your sentence takes shape — submit when both laws glow green.</div>';
+  const status = liveLawStatus(currentContract(run), run.selections);
+  let body;
+  if (status.sound === 'ok' && status.sense === 'ok') {
+    const sparkNote = status.sparkOk ? ' Spark earned: +50 bonus ready.' : ' Spark not yet: ' + status.sparkCount + '/5 mood words, 4 would earn +50.';
+    body = '<div class="feedback-prompt feedback-prompt-ready">Both laws satisfied: Sound OK, Sense OK. Press Submit to sign this contract.' + sparkNote + '</div>';
+  } else {
+    const unmet = [];
+    if (status.sound !== 'ok') unmet.push('Sound');
+    if (status.sense !== 'ok') unmet.push('Sense');
+    body = '<div class="feedback-prompt">Choose one tile per slot. Still to satisfy: ' + unmet.join(' and ') + '. The law pills update live — submit when both read OK.</div>';
+  }
   if (run.notice) body = '<div class="feedback-note feedback-notice">' + escapeHtml(run.notice) + '</div>' + body;
   if (run.hintMsg) body = '<div class="feedback-note feedback-hint">' + escapeHtml(run.hintMsg) + '</div>' + body;
   return '<section class="panel feedback-panel" aria-label="Guidance">' + body + '</section>';

@@ -53,8 +53,8 @@ export function stageShot(name, seed) {
     advanceContract(run);
     const contract = currentContract(run);
     const solution = findSolution(contract, { spark: true }) || findSolution(contract);
-    [0, 1, 2].forEach((slot) => selectTile(run, slot, solution[slot].id));
-    run.activeSlot = 3;
+    [0, 1, 2, 3, 4].forEach((slot) => selectTile(run, slot, solution[slot].id));
+    run.activeSlot = 4;
     run.timeLeftRun = 277;
     run.timeLeftContract = 41;
     return { screen: 'play', run, best };
