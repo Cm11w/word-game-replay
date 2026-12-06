@@ -12,7 +12,7 @@ You are a sentence signer. Each contract asks for a five-part sentence — **WHO
 - **Sense law** — two slots must carry the named meanings (for example THING = food, PLACE = water).
 - **Spark bonus** — make 4 or more words share the spark mood (cozy, wild or bright) for +50.
 
-The twist: every word must *sound* right and *mean* right at the same time — one tile can fix the sound and break the sense. Tile chips tell the truth (start letter + key word, ending echo, meaning tags, mood), law lights update live, and every submit returns a readable ✓/✗ checklist with reasons.
+The twist: every word must *sound* right and *mean* right at the same time — one tile can fix the sound and break the sense. Tile chips tell the truth (start letter + key word, ending echo, meaning tags, mood), law lights update live, and every submit returns a readable ✓/✗ checklist with reasons. The law pills read OK, BROKEN or NOT YET live as you pick tiles, and the prompt tells you when both laws are satisfied and the contract is ready to submit.
 
 Sign **6 contracts** to win. A failed submit costs 1 of 3 hearts; the run clock is 6:00; hints cost 15 points (3 per run). Scoring: 100 per contract, +25 first try, +50 spark, combo +10 per first-try streak step (max +50), time bonus up to +30. Play the **Daily Challenge** (same contracts for everyone that day) or an **Endless Run**, then copy the share card.
 
